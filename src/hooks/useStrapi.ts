@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { strapi, StrapiResponse, StrapiEntity } from '@/lib/strapi';
+import { strapi } from '@/lib/strapi';
 
 export interface UseStrapiOptions {
   contentType: string;
@@ -8,7 +8,7 @@ export interface UseStrapiOptions {
 }
 
 export interface UseStrapiReturn<T> {
-  data: (StrapiEntity & { attributes: T })[] | null;
+  data: any[] | null;
   loading: boolean;
   error: string | null;
   refetch: () => Promise<void>;
@@ -20,7 +20,7 @@ export function useStrapi<T = any>({
   params,
   enabled = true,
 }: UseStrapiOptions): UseStrapiReturn<T> {
-  const [data, setData] = useState<(StrapiEntity & { attributes: T })[] | null>(null);
+  const [data, setData] = useState<any[] | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -31,7 +31,7 @@ export function useStrapi<T = any>({
     setError(null);
 
     try {
-      const response: StrapiResponse<(StrapiEntity & { attributes: T })[]> = 
+      const response: any = 
         await strapi.find(contentType, params);
       setData(response.data);
     } catch (err) {
@@ -61,7 +61,7 @@ export function useStrapiOne<T = any>(
   id: number | null,
   params?: Record<string, any>
 ) {
-  const [data, setData] = useState<(StrapiEntity & { attributes: T }) | null>(null);
+  const [data, setData] = useState<any | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
